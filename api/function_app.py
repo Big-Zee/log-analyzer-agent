@@ -18,7 +18,10 @@ def health_check(req: func.HttpRequest) -> func.HttpResponse:
 def chat(req: func.HttpRequest) -> func.HttpResponse:
     logging.info("Chat called.")
     try:
-        body = req.get_json(silent=True) or {}
+        try:
+            body = req.get_json()
+        except ValueError:
+            body = {}
         messages = body.get("messages", [])
         if not messages:
             return func.HttpResponse(
