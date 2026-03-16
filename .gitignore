@@ -1,0 +1,43 @@
+# ── Node / Frontend ──────────────────────────────────────────────────────────
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+.eslintcache
+.stylelintcache
+
+# ── Environment / Secrets ────────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ── Python / Azure Functions ─────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+.venv/
+venv/
+ENV/
+.python_packages/
+
+# Azure Functions local secrets — never commit
+api/local.settings.json
+
+# ── Azure / Deployment ───────────────────────────────────────────────────────
+.azure/
+oryx-manifest.toml
+.deployment
+*.zip
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.vscode/settings.json
+.vscode/launch.json
+.idea/
+*.suo
+*.user
