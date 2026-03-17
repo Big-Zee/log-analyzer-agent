@@ -23,7 +23,12 @@ export const useChatStore = defineStore('chat', () => {
       })
       const data: ChatResponse = await res.json()
       if (!res.ok) throw new Error(data.error ?? `HTTP ${res.status}`)
-      messages.value.push({ id: crypto.randomUUID(), role: 'assistant', content: data.message.content })
+      messages.value.push({
+        id: crypto.randomUUID(),
+        role: 'assistant',
+        content: data.message.content,
+        table: data.table ?? undefined,
+      })
     } catch (err) {
       error.value = err instanceof Error ? err.message : 'Unknown error'
     } finally {

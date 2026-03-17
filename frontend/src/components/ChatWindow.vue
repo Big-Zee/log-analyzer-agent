@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, watch, nextTick } from 'vue'
 import { useChatStore } from '@/stores/chat'
+import QueryResultTable from '@/components/QueryResultTable.vue'
 
 const store = useChatStore()
 const inputText = ref('')
@@ -35,8 +36,8 @@ async function handleSend() {
       <div
         v-for="msg in store.messages"
         :key="msg.id"
-        class="flex"
-        :class="msg.role === 'user' ? 'justify-end' : 'justify-start'"
+        class="flex flex-col"
+        :class="msg.role === 'user' ? 'items-end' : 'items-start'"
       >
         <div
           class="rounded-2xl px-4 py-2 max-w-[80%] whitespace-pre-wrap text-sm leading-relaxed"
@@ -46,6 +47,7 @@ async function handleSend() {
         >
           {{ msg.content }}
         </div>
+        <QueryResultTable v-if="msg.table" :table="msg.table" />
       </div>
 
       <!-- Typing indicator -->
