@@ -1,6 +1,7 @@
 import os
 import json
 import logging
+import time
 from datetime import datetime, timezone
 
 import azure.functions as func
@@ -8,6 +9,7 @@ from openai import AzureOpenAI
 
 from db import run_query
 from sql_guard import validate_sql
+from query_log import log_query
 
 app = func.FunctionApp(http_auth_level=func.AuthLevel.ANONYMOUS)
 
@@ -119,13 +121,19 @@ def chat(req: func.HttpRequest) -> func.HttpResponse:
 
             try:
                 validate_sql(sql)
+                t0 = time.monotonic()
                 table_data = run_query(sql)
+                duration_ms = int((time.monotonic() - t0) * 1000)
+                log_query(sql, status="ok", row_count=table_data["row_count"], duration_ms=duration_ms)
                 tool_result = json.dumps({"row_count": table_data["row_count"]})
             except ValueError as guard_err:
+                log_query(sql, status="rejected", error=str(guard_err))
                 tool_result = json.dumps({"error": str(guard_err)})
                 table_data = None
             except Exception as db_err:
+                duration_ms = int((time.monotonic() - t0) * 1000) if 't0' in dir() else None
                 logging.error(f"DB query error: {db_err}")
+                log_query(sql, status="error", error=str(db_err), duration_ms=duration_ms)
                 tool_result = json.dumps({"error": f"Database error: {db_err}"})
                 table_data = None
 

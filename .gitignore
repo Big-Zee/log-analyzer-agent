@@ -24,6 +24,9 @@ ENV/
 # Azure Functions local secrets — never commit
 api/local.settings.json
 
+# Runtime query audit log — never commit
+api/query_audit.jsonl
+
 # ── Azure / Deployment ───────────────────────────────────────────────────────
 .azure/
 oryx-manifest.toml
