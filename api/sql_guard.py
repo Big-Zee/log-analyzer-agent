@@ -31,7 +31,9 @@ def validate_sql(sql: str) -> str:
     if _DANGEROUS.search(sql):
         raise ValueError("Query contains a prohibited keyword or pattern.")
 
-    if ";" in sql:
+    # Allow a single trailing semicolon (statement terminator) but block stacked queries
+    sql_no_trailing = sql.rstrip().rstrip(";").rstrip()
+    if ";" in sql_no_trailing:
         raise ValueError("Stacked queries (semicolons) are not permitted.")
 
     if "--" in sql or "/*" in sql:
